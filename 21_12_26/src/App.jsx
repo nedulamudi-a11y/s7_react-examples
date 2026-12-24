@@ -1,23 +1,60 @@
-import Header from './Components/Header'
-import StudentCard from './Components/StudentCard'
-import Footer from './Components/Footer'
-
 function App() {
   return (
-    <>
-      <Header />
+    <div>
+      <header>
+        <h1>Student Dashboard</h1>
+        <p>Welcome to the student portal</p>
+      </header>
 
-      <main className="grid">
-        <StudentCard title="Attendance" value="92%" />
-        <StudentCard title="CGPA" value="8.7" />
-        <StudentCard title="Courses" value="6" />
-        <StudentCard title="Projects" value="4" />
-        <StudentCard title="Assignments" value="12" />
-        <StudentCard title="Certificates" value="5" />
-      </main>
+      <div className="dashboard">
+        <div className="card">
+          <h2>Attendance</h2>
+          <h3>92%</h3>
+        </div>
 
-      <Footer />
-    </>
+        <div className="card">
+          <h2>CGPA</h2>
+          <h3>8.7</h3>
+        </div>
+
+        <div className="card">
+          <h2>Courses</h2>
+          <h3>6</h3>
+        </div>
+
+        <div className="card">
+          <h2>Projects</h2>
+          <h3>4</h3>
+        </div>
+
+        <div className="card">
+          <h2>Assignments</h2>
+          <h3>12</h3>
+        </div>
+
+        <div className="card">
+          <h2>Certificates</h2>
+          <h3>5</h3>
+        </div>
+
+        <div className="card">
+          <h2>Semesters</h2>
+          <h3>6</h3>
+        </div>
+
+        <div className="card">
+          <h2>Subjects</h2>
+          <h3>24</h3>
+        </div>
+
+        <div className="card">
+          <h2>Skills</h2>
+          <h3>10</h3>
+        </div>
+      </div>
+
+      <footer>© 2026 Student Portal</footer>
+    </div>
   );
 }
 
