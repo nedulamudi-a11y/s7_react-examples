@@ -1,6 +1,6 @@
 import {useState} from 'react'
 import Child from './child';
-export default function Parent() {
+export default function parent() {
 
     const[name,setName]=useState("h1")
     const[salary,setSalary]=useState(0)
@@ -18,3 +18,15 @@ export default function Parent() {
         )
     }
 }
+const changeUser=(n,s,l)=>{
+    setName(n);
+    setSalary(s);
+    setLocation(1);
+}
+return(
+    <div>
+    <Display/>
+        <br/>
+        <child changeUser={changeUser} a={10} b={20}/>
+        </div>
+)
