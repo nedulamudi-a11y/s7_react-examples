@@ -1,78 +1,91 @@
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background-color: #f4f4f4;
+  background-color: #f4f6f9;
+  color: #333;
 }
-
+.app {
+  min-height: 100vh;
+}
 .header {
   background-color: #263b5e;
   color: white;
   text-align: center;
   padding: 25px;
 }
-
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+.header p {
+  margin-bottom: 0;
+}
 .heading {
   text-align: center;
-  margin: 25px;
+  margin: 30px 0 15px;
 }
-
 .student-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 20px;
-  padding: 20px;
+  gap: 25px;
+  padding: 25px;
 }
-
 .student-card {
-  background: white;
-  width: 230px;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px #ccc;
+  background-color: white;
+  width: 250px;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
-
+.student-card h3 {
+  color: #263b5e;
+  margin-top: 0;
+}
+.student-card p {
+  margin: 12px 0;
+}
 .student-card button {
   background-color: #263b5e;
   color: white;
   border: none;
-  padding: 10px 15px;
-  cursor: pointer;
+  padding: 10px 18px;
   border-radius: 5px;
+  cursor: pointer;
 }
-
 .student-card button:hover {
   background-color: #405e8b;
 }
-
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.6);
-
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 20px;
 }
-
 .modal-content {
-  background: white;
+  background-color: white;
+  width: 100%;
+  max-width: 400px;
   padding: 30px;
-  width: 350px;
   border-radius: 10px;
   position: relative;
 }
-
 .close-button {
   position: absolute;
-  right: 15px;
-  top: 15px;
-  cursor: pointer;
+  top: 12px;
+  right: 12px;
   border: none;
-  background: #ddd;
-  padding: 7px 10px;
+  background-color: #ddd;
+  padding: 7px 12px;
+  cursor: pointer;
   border-radius: 4px;
+}
+.close-button:hover {
+  background-color: #bbb;
 }

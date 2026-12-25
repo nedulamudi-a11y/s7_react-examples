@@ -1,25 +1,18 @@
 import { useEffect, useRef } from "react";
-
 function Modal({ isOpen, onClose, children }) {
-
   const closeButtonRef = useRef(null);
-
   useEffect(() => {
     if (!isOpen) return;
-
     closeButtonRef.current?.focus();
-
     function handleKeyDown(event) {
       if (event.key === "Escape") {
         onClose();
       }
     }
-
     document.addEventListener(
       "keydown",
       handleKeyDown
     );
-
     return () => {
       document.removeEventListener(
         "keydown",
@@ -27,9 +20,7 @@ function Modal({ isOpen, onClose, children }) {
       );
     };
   }, [isOpen, onClose]);
-
   if (!isOpen) return null;
-
   return (
     <div
       className="modal-overlay"
@@ -53,11 +44,9 @@ function Modal({ isOpen, onClose, children }) {
         >
           X
         </button>
-
         {children}
       </div>
     </div>
   );
 }
-
 export default Modal;
