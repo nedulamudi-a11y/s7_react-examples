@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import './App.css'
 import { startApp } from './script.js'
+//import React from 'react'
 
 function App() {
 
