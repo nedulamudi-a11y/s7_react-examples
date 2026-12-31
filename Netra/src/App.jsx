@@ -1,90 +1,73 @@
-import { useEffect } from 'react'
+import { useState, useEffect } from 'react'
+import Header from './components/Header'
+import { initialRovers } from './data/rovers'
+import Kpi from './components/Kpi'
+import Dashboard from './components/Dashboard'
+import Fleet from './components/Fleet'
 import './App.css'
-import { startApp } from './script.js'
-//import React from 'react'
+import Alerts from './components/Alerts'
+import RoverCRUD from './components/RoverCRUD'
+import Login from './components/Login'
 
 function App() {
+	const [rovers, setRovers] = useState(initialRovers);
 
+	// Simulate rover telemetry
 	useEffect(() => {
-		startApp()
-	}, [])
+		const timer = setInterval(() => {
+			setRovers(previousRovers => {
+				return previousRovers.map(rover => ({
+					...rover,
+					battery: Math.max(0, rover.battery - Math.random() * 0.2),
+					temperature: rover.temperature + (Math.random() - 0.5) * 0.5
+				}));
+			});
+		}, 2000);
+		return () => clearInterval(timer);
+	}, []);
 
-	return (
-		<>
-			<header className="topbar">
-				<div className="brand">
-					<div className="brand-logo">N</div>
-					<div>
-						<h1>NETRA</h1>
-						<p><p>ROBOT CONTROL SYSTEM</p></p>
-					</div>
-				</div>
-				<nav>
-					<a href="#dashboard">Dashboard</a>
-					<a href="#fleet">Fleet</a>
-					<a href="#telemetry">Telemetry</a>
-					<a href="#alerts">Alerts</a>
-				</nav>
-				<div className="header-right">
-					<span className="online-dot"></span>
-					<span>SYSTEM ONLINE</span>
-					<strong id="clock">--:--:--</strong>
-				</div>
-				<button type="button">+ Dispatch Mission</button>
-			</header>
+	
+		const [currentUser, setCurrentUser] = useState(null);
+		const handleLogin = (user) => {
+			setCurrentUser(user);
+		};
+		const handleLogout = () => {
+			setCurrentUser(null);
+		}
+		if (!currentUser) {
+			return <Login onLogin={handleLogin} />;
+		}
+		return (
+			<div className="app-container">
+				<div className="user-info">
+					<header></header>
+				<div>
+				Welcome, <strong>{currentUser}</strong>
+				{" "}({currentUser.role.toUpperCase()})
+			</div>
+			<button onClick={handleLogout} className='logout'>
+				Logout
+			</button>
+			</div>
+		
 
-			<main className="page">
-				<section className="kpi-grid">
-					<article className="kpi-card">
-						<span>ROVERS ONLINE</span>
-						<h2 id="rovers-online">--</h2>
-						<p>Active rover units</p>
-					</article>
-					<article className="kpi-card">
-						<span>AVERAGE BATTERY</span>
-						<h2 id="average-battery">--</h2>
-					</article>
-					<article className="kpi-card">
-						<span>TOTAL DISTANCE</span>
-						<h2 id="distance">--</h2>
-					</article>
-				</section>
+	
 
-				<section id="dashboard" className="section-heading">
-					<div>
-						<h2>Fleet Overview</h2>
-						<p>Monitor all campus rover activities.</p>
-					</div>
-					<span className="live-tag">● LIVE MONITORING</span>
-				</section>
-
-				<section className="panel" id="fleet">
-					<div className="panel-title">
-						<div>
-							<h2>Fleet Management</h2>
-							<p>Campus rover information</p>
-						</div>
-						<input type="search" id="rover-search" placeholder="Search rover or zone..." />
-					</div>
-					<div className="table-container">
-						<table>
-							<thead>
-								<tr>
-									<th>Rover ID</th>
-									<th>Zone</th>
-									<th>Status</th>
-									<th>Battery</th>
-									<th>Temperature</th>
-									<th>Sonar Distance</th>
-									<th>Speed</th>
-								</tr>
-							</thead>
-							<tbody id="fleet-body"></tbody>
-						</table>
-					</div>
-				</section>
+			<Header></Header>
+			<main className='page'>
+				<Kpi rovers={rovers}></Kpi>
+				<Dashboard></Dashboard>
+				<Fleet rovers={rovers}></Fleet>
+				<Alerts rovers={rovers}></Alerts>
+				{currentUser.role === 'admin' &&  (
+					<RoverCRUD rovers={rovers} setRovers={setRovers}></RoverCRUD>
+				)}
 			</main>
-		</>
+			<footer>
+				&copy; 2026 NETRA All rights reserved by Dr. velmurugan A K
+			</footer>
+			</div>
+	
 	)
 }
 
