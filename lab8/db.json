@@ -1,0 +1,52 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "Rahul",
+      "department": "CSE",
+      "semester": 1,
+      "marks": 85,
+      "result": "Pass"
+    },
+    {
+      "id": 2,
+      "name": "Priya",
+      "department": "CSE",
+      "semester": 2,
+      "marks": 92,
+      "result": "Pass"
+    },
+    {
+      "id": 3,
+      "name": "Arjun",
+      "department": "ECE",
+      "semester": 1,
+      "marks": 45,
+      "result": "Fail"
+    },
+    {
+      "id": 4,
+      "name": "Sneha",
+      "department": "ECE",
+      "semester": 2,
+      "marks": 78,
+      "result": "Pass"
+    },
+    {
+      "id": 5,
+      "name": "Kiran",
+      "department": "CSE",
+      "semester": 1,
+      "marks": 65,
+      "result": "Pass"
+    },
+    {
+      "id": 6,
+      "name": "Divya",
+      "department": "IT",
+      "semester": 2,
+      "marks": 38,
+      "result": "Fail"
+    }
+  ]
+}

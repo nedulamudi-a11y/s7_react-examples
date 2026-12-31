@@ -1,122 +1,136 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState, useEffect } from "react";
+import { getStudents } from "./api";
+import Charts from "./components/Charts";
+import DataTable from "./components/DataTable";
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  const [students, setStudents] = useState([]);
+  const [department, setDepartment] = useState("All");
+  const [semester, setSemester] = useState("All");
+  const [selected, setSelected] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    getStudents()
+      .then(data => setStudents(data))
+      .catch(() => setError("Unable to load data"))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const filtered = students.filter(s =>
+    (department === "All" || s.department === department) &&
+    (semester === "All" || s.semester === Number(semester)) &&
+    (selected === "" ||
+      s.department === selected ||
+      s.result === selected)
+  );
+
+  if (loading) return <h2>Loading...</h2>;
+
+  if (error) return <h2>{error}</h2>;
+
+  const passed = filtered.filter(
+    s => s.result === "Pass"
+  ).length;
+
+  const failed = filtered.filter(
+    s => s.result === "Fail"
+  ).length;
+
+  const average = filtered.length
+    ? filtered.reduce((sum, s) => sum + s.marks, 0) / filtered.length
+    : 0;
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+    <div className="container">
+
+      <h1>University Student Performance Dashboard</h1>
+      <p>Academic Performance Analysis</p>
+
+      <div className="filters">
+
+        <label>Department:</label>
+
+        <select
+          value={department}
+          onChange={e => {
+            setDepartment(e.target.value);
+            setSelected("");
+          }}
         >
-          Count is {count}
+          <option>All</option>
+          <option>CSE</option>
+          <option>ECE</option>
+          <option>IT</option>
+        </select>
+
+        <label>Semester:</label>
+
+        <select
+          value={semester}
+          onChange={e => {
+            setSemester(e.target.value);
+            setSelected("");
+          }}
+        >
+          <option>All</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </select>
+
+        <button onClick={() => {
+          setDepartment("All");
+          setSemester("All");
+          setSelected("");
+        }}>
+          Reset
         </button>
-      </section>
 
-      <div className="ticks"></div>
+      </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <div className="cards">
+
+        <div>
+          <h3>Total Students</h3>
+          <h2>{filtered.length}</h2>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <div>
+          <h3>Passed</h3>
+          <h2>{passed}</h2>
+        </div>
+
+        <div>
+          <h3>Failed</h3>
+          <h2>{failed}</h2>
+        </div>
+
+        <div>
+          <h3>Average Marks</h3>
+          <h2>{average.toFixed(2)}</h2>
+        </div>
+
+      </div>
+
+      <h2>Performance Charts</h2>
+
+      <Charts
+        students={filtered}
+        onSelect={setSelected}
+      />
+
+      {selected && (
+        <button onClick={() => setSelected("")}>
+          Clear Chart Selection
+        </button>
+      )}
+
+      <DataTable students={filtered} />
+
+    </div>
+  );
 }
 
-export default App
+export default App;
