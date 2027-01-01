@@ -1,0 +1,12 @@
+export const intialUsers = [
+    {
+        id: 1,
+        username: "admin",
+        password: "1234"
+    },
+    {
+        id: 2,
+        username: "user",
+        password: "1234"
+    }
+];
